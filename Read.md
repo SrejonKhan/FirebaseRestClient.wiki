@@ -1,12 +1,13 @@
 # References 
 ```csharp
+new RealtimeDatabase().Read<T>();
+new RealtimeDatabase().ReadValue();
+
 new RealtimeDatabase().ReadKeyValuePairs<User>();
 new RealtimeDatabase().ReadKeyValuePairs();
-new RealtimeDatabase().ReadValue();
 
 new RealtimeDatabase().RawRead();
 new RealtimeDatabase().RawRead(true);
-new RealtimeDatabase().Read<T>();
 ```
 
 # Reading Value of specific Child
@@ -54,6 +55,11 @@ firebase.Child("notices/51").ReadValue().OnSuccess(res =>
 
 
 
+# Reading Collections (Key-Value Pairs)
+
+For retrieving a collections, in Dictionary <string, T> format, use `ReadKeyValuePairs()` or `ReadKeyValuePairs<T>()`. Both function does same in operation, use as it fits the requirement. 
+
+## `ReadKeyValuePairs()`
 
 
 
