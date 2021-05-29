@@ -24,7 +24,7 @@ Read value and try to convert to the desired type. Throws error, if the value ca
 new RealtimeDatabase().Read<T>();
 ```
 
-######  Example
+### Example
 
 ```csharp
 firebase.Child("user/999").Read<User>().OnSuccess(res =>
@@ -33,7 +33,53 @@ firebase.Child("user/999").Read<User>().OnSuccess(res =>
 });
 ```
 
-**Best Case:** Use when value is known and converted from the Json. 
+### Use Case 
+Use when value is known and converted from the JSON. Let's say we have this dataset- 
+```json
+"users" : {
+  "-Macz8d4Qy7m3yaX4BgA" : {
+    "hates" : "Sushi",
+    "id" : 13,
+    "likes" : "Pizza",
+    "username" : "ghopper99"
+  },
+  "-Macz8gMD3SCmnv5LAoj" : {
+    "hates" : "Black Pudding",
+    "id" : 829,
+    "likes" : "Tacos",
+    "username" : "srejon79"
+  }
+}
+``` 
+Now, we would like to read `-Macz8gMD3SCmnv5LAoj` as `User` object. So, we will make a reference to the path `users/-Macz8gMD3SCmnv5LAoj` and call `Read<T>`. Here, `<T>` would be `User` class as it matches the JSON Object structure. 
+
+So, it stands - `new RealtimeDatabase().Child("users/-Macz8gMD3SCmnv5LAoj").Read<User>()`. If we use `OnSuccess()` as method chaining for response- 
+```csharp
+var firebase = new RealtimeDatabase();
+
+firebase.Child("users").Child("-Macz8gMD3SCmnv5LAoj").Read<User>().OnSuccess(res =>
+{
+    Debug.Log(res.Id); //output - 829
+}).
+OnError(err => 
+{
+    Debug.LogError(err.Message);
+});
+
+
+//User Class
+[System.Serializable]
+public class User
+{
+    public int id;
+    public string username;
+    public string likes;
+    public string hates;
+    public User() { }
+}
+```
+
+**Please remember,** it throws an error if the specified type cannot be parsed from the referenced path. 
 
 
 ## `ReadValue()`
@@ -53,7 +99,31 @@ firebase.Child("notices/51").ReadValue().OnSuccess(res =>
 });
 ```
 
-**Best Case:** Use when value is defined as a primitive type or JSON Object is unknown.
+### Use Case 
+Use when value is defined as a primitive type or JSON Object is unknown. Let's say we have this dataset - 
+```json 
+"scores": {
+ "alovelace": 126,
+ "ghopper": 65,
+ "eclarke": 576
+}
+```
+
+Now, we would like to get the score of `eclarke`. The best way to get the value is using `ReadValue(). It will return the score in `int` as it's defined in `int`. The code snippet will seem like after referencing and method chaining - 
+
+```csharp
+var firebase = new RealtimeDatabase();
+
+firebase.Child("scores/eclarke").ReadValue().OnSuccess(res =>
+{
+    Debug.Log(res); //output - 576
+}).
+OnError(err => 
+{
+    Debug.LogError(err.Message);
+});
+```
+**Remember,** if we reference somewhere, where it does not return any primitive datatypes, rather returns a JSON Object or a Collection, the response would be a string, where the value is JSON string of that reference. 
 
 ***
 
@@ -80,7 +150,7 @@ firebase.Child("users").ReadKeyValuePairs().OnSuccess(res =>
 });
 ```
 
-### Best Case
+### Use Case
 Let's say we have this kind of structured data - 
 ```json
 "scores": {
@@ -112,7 +182,7 @@ firebase.Child("users").ReadKeyValuePairs<User>().OnSuccess(res =>
 });
 ```
 
-### Best Case
+### Use Case
 Let's say we have this kind of structured data - 
 ```json
 "users" : {
@@ -164,7 +234,7 @@ firebase.Child("users").RawRead(true).OnSuccess(res =>
 });
 ```
 
-### Best Case
+### Use Case
 When retrieving a reference as JSON is the main objective, use `RawRead()`. Let's say if we want to read a specific User's data in JSON format, we can use `RawRead()`. 
 
 Or, imagine we are reading a large dataset, where inner data is not important, we can use **shallow read**. Because in Shallow read, if any location value is a primitive type, it will simply return the value. If the value is a JSON Object, it will return `true`. It saves a good amount of bandwidth. 
@@ -197,3 +267,10 @@ For the following dataset, if we **shallow read** it, the result would be -
 }
 ```
 As `totalCount` is a primitive type, it simply returns its own value. And, for each user's JSON Object, it returns `true` indicating a JSON Object.
+
+
+***
+
+# Filtering
+
+If you would like to query/filter data, or limit query, please head towards [Filter](https://github.com/SrejonKhan/FirebaseRestClient/wiki/Filter/) page to learn more.
