@@ -140,6 +140,7 @@ It will return the whole users collection as a `Dictionary <string, Users>`, whe
 
 # Reading raw JSON
 
+## `RawRead()`
 For retrieving specified reference/child as raw JSON String, use `RawRead()`. `RawRead()` comes with one handy feature called shallow.
 
 ```csharp
@@ -147,7 +148,7 @@ new RealtimeDatabase().RawRead();
 new RealtimeDatabase().RawRead(true); //shallow read
 ```
 
-## Example
+### Example
 
 ```csharp
 firebase.Child("product").Child("orange").RawRead().OnSuccess(res =>
@@ -163,7 +164,7 @@ firebase.Child("users").RawRead(true).OnSuccess(res =>
 });
 ```
 
-## Best Case
+### Best Case
 When retrieving a reference as JSON is the main objective, use `RawRead()`. Let's say if we want to read a specific User's data in JSON format, we can use `RawRead()`. 
 
 Or, imagine we are reading a large dataset, where inner data is not important, we can use **shallow read**. Because in Shallow read, if any location value is a primitive type, it will simply return the value. If the value is a JSON Object, it will return `true`. It saves a good amount of bandwidth. 
