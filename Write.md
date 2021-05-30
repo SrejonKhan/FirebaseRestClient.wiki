@@ -76,7 +76,7 @@ firebase.Child("leaderboard").WriteKeyValuePair("srejon", 923, true).OnSuccess( 
     Debug.Log("Successfully added.");
 });
 ``` 
-In the following code, we passed `true` as third argument of `WriteKeyValuePair()`. Here, this `boolean` represent **appending to reference.** What we mean by appending is, rather than overwriting whole path we add (patch) that key-value pair to the reference.
+In the following code, we passed `true` as third argument of `WriteKeyValuePair()`. Here, this `true` represent **appending to reference.** What we mean by appending is, rather than overwriting whole path we add (patch) that key-value pair to the reference.
 
 
 For updating a specific reference, please go to [Update Page](https://github.com/SrejonKhan/FirebaseRestClient/wiki/Update).
