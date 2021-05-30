@@ -109,7 +109,7 @@ Use when value is defined as a primitive type or JSON Object is unknown. Let's s
 }
 ```
 
-Now, we would like to get the score of `eclarke`. The best way to get the value is using `ReadValue(). It will return the score in `int` as it's defined in `int`. The code snippet will seem like after referencing and method chaining - 
+Now, we would like to get the score of `eclarke`. The best way to get the value is using `ReadValue()`. It will return the score in `int` as it's defined in `int`. The code snippet will seem like after referencing and method chaining - 
 
 ```csharp
 var firebase = new RealtimeDatabase();
