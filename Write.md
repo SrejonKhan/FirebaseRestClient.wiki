@@ -1,5 +1,5 @@
-# Write
-FRC comes with some handy methods to run Write Operations. 
+# Overview
+Firebase Rest Client comes with some handy methods to run Write Operations. 
 * Basic Write Operation to specific reference - `WriteValue()`
 * Key-Value Pair Write Operation - `WriteKeyValuePair()`
    
