@@ -66,36 +66,3 @@ firebase.Child("users").Push(jsonString).OnSuccess(uid =>
     Debug.Log(uid);
 });
 ```
-
-Another alternative way, let's say you want to store `username` in different reference to make sure every username is unique. You want to have a dataset like this - 
-```json
-"usernames": {
- "srejonkhan79": "-Macz8d4Qy7m3yaX4BgA",
- "ghopper99": "-Macz8gMD3SCmnv5LAoj"
-}
-```
-So, if another user tries to register an account, we can easily check if username exists. Or, even, we can get user's information by their username, because we are storing their UID besides username.
-
-
-In the following case, we should follow this procedure - 
-```csharp
-string uid = firebase.
-
-var userObject = new User(123, "srejonkhan79", "Pizza", "Black Pudding"); //user object
-
-//Push to `users/$UID` reference, $UID is unique key.
-firebase.Child("users").Push(userObject).OnSuccess(uid =>
-{
-    //Returns Push ID in string
-    Debug.Log(uid);
-});
-
-//Push with JSON String
-string jsonString = JsonUtility.ToJson(userObject); //json string
-
-firebase.Child("users").Push(jsonString).OnSuccess(uid =>
-{
-    //Returns Push ID in string
-    Debug.Log(uid);
-});
-``` 
