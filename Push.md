@@ -1,4 +1,4 @@
-# Push
+# Overview
 Push functionality in this library is a bit different from the actual Firebase SDK. In this library, when `Push()` function called, it implicitly completes the followings task -
 
 1. Generate a Push ID locally
